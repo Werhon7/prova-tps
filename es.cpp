@@ -2,7 +2,10 @@
 #include <vector>
 #include <algorithm>
 #include <fstream>
+#include <assert.h>
 
+
+using namespace std;
 /*Consegnare un repository git contenente un algoritmo per la schedulazione con priorità dei processi.
 Il programma riceve in input un singolo file input.txt strutturato in questo modo:
 N
@@ -19,16 +22,20 @@ e a parità di priorità si prende il processo con durata minore. Non c'è pre-e
 Il programma deve stampare a video la lista degli ID di tutti i processi nell'ordine in cui verranno eseguiti.*/
 
 
-struct processo(
+struct processo{
 
     int id, durata, prio;
 
 
-);
+};
 
 int main(){
 
-    ifstream in("input.txt");
+    ifstream in("input .txt");
+    if (!in.is_open()) {
+        cerr << "Errore: Non riesco a trovare input.txt!" << endl;
+        return 1; // Chiude il programma con un errore
+    }
     int n;
     in>>n;
 
@@ -39,16 +46,16 @@ int main(){
     }
 
 
-    sort(processi.begin(), processi.end(), [] (const& processo a, const& processo b )){
+    sort(processi.begin(), processi.end(), [] (const processo& a, const processo& b ){
 
         if(a.prio==b.prio)
             return a.durata<b.durata;
 
-        return a.prio>b.prio
-    };
+        return a.prio>b.prio;
+    });
 
     for(int i=0; i<n; i++){
-        cout<<processi[i].id;
+        cout<<processi[i].id<<" ";
     }
 
 
